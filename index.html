@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASU Tempe 학생 주거 시장, 숫자로 보기</title>
+<meta name="description" content="ASU Tempe 캠퍼스 주변 학생 주거 시장의 수요와 공급, 선임대율과 렌트를 공개 자료로 정리한 페이지">
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff;
+    --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+    --hover: rgba(11,11,11,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+      --hover: rgba(255,255,255,0.05);
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --hover: rgba(255,255,255,0.05);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  body.viz-root {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header.top { padding: 36px 0 8px; }
+  header.top h1 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; font-weight: 700; }
+  header.top p { margin: 0 0 6px; color: var(--text-secondary); }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border); }
+  nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; }
+  nav.toc a { flex: none; text-decoration: none; font-size: 13.5px; padding: 5px 11px; border-radius: 999px; color: var(--text-secondary); }
+  nav.toc a:hover, nav.toc a:focus-visible { background: var(--hover); color: var(--text-primary); }
+  section { padding: 34px 0 6px; }
+  section > h2 { font-size: 20px; margin: 0 0 6px; font-weight: 700; }
+  section > p.lede { margin: 0 0 16px; color: var(--text-secondary); }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; margin: 0 0 16px; }
+  .card h3 { font-size: 16px; line-height: 1.4; margin: 0 0 2px; font-weight: 650; }
+  .card .sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 10px; }
+  .card .take { font-size: 14px; margin: 10px 0 0; }
+  .card .src { font-size: 12px; color: var(--text-secondary); margin: 8px 0 0; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 16px; }
+  @media (min-width: 640px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 14px 12px; }
+  .tile .k { font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }
+  .tile .v { font-size: 26px; font-weight: 650; line-height: 1.25; margin-top: 4px; }
+  .tile .d { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; margin-top: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; flex: none; }
+  .legend i.bar { width: 10px; height: 10px; border-radius: 2px; }
+  .legend i.line { width: 14px; height: 3px; border-radius: 2px; }
+  .chart { width: 100%; }
+  .chart svg { display: block; outline: none; }
+  .chart svg:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 6px; }
+  svg text { font-family: inherit; }
+  .tick { font-size: 11.5px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .val { font-size: 12px; fill: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .anno { font-size: 11.5px; fill: var(--text-secondary); }
+  details.tv { margin-top: 8px; font-size: 13px; }
+  details.tv summary { cursor: pointer; color: var(--text-secondary); width: fit-content; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 6px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; vertical-align: top; }
+  th:first-child, td:first-child, td.l, th.l { text-align: left; }
+  th { font-weight: 600; color: var(--text-secondary); font-size: 12.5px; white-space: nowrap; }
+  td:first-child { min-width: 96px; }
+  td.nw { white-space: nowrap; }
+  table.wide { min-width: 760px; }
+  table.wide td.l:not(.nw) { min-width: 150px; }
+  ul.plain { margin: 6px 0 0; padding-left: 18px; }
+  ul.plain li { margin: 4px 0; }
+  .gloss dt { font-weight: 650; margin-top: 8px; }
+  .gloss dd { margin: 0; color: var(--text-secondary); }
+  footer { padding: 28px 0 48px; color: var(--text-secondary); font-size: 12.5px; }
+  footer ol { padding-left: 22px; margin: 6px 0; }
+  footer li { margin: 3px 0; }
+  #tip { position: fixed; z-index: 10; pointer-events: none; display: none; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    padding: 8px 11px; font-size: 12.5px; line-height: 1.55; min-width: 150px; max-width: 300px; }
+  #tip .tt { color: var(--text-secondary); margin-bottom: 2px; }
+  #tip .tr { display: flex; justify-content: space-between; gap: 14px; }
+  #tip .tk { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+  #tip .tk i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; flex: none; }
+  #tip b { font-weight: 650; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="viz-root">
+
+<div class="wrap">
+  <header class="top">
+    <h1>ASU Tempe 학생 주거 시장, 숫자로 보기</h1>
+    <p>집을 빌려주는 쪽은 공실률과 경쟁 단지 가격을 보면서 렌트를 정합니다. 빌리는 학생은 광고 가격만 봅니다. 이 차이를 줄이려고, 누구나 확인할 수 있는 공개 자료만 모아 ASU Tempe 캠퍼스 주변의 수요(학생 수), 공급(침대 수), 그 결과(선임대율과 렌트)를 정리했습니다.</p>
+    <p>자료 기준일은 2026년 12월 17일입니다. 모든 숫자에 출처를 붙였고, 원문을 직접 열어 확인한 것만 실었습니다. 데이터와 소스코드는 <a href="https://github.com/sg20180546/tempe-housing-data">GitHub 저장소</a>에 있습니다.</p>
+  </header>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a href="#summary">요약</a>
+    <a href="#demand">수요</a>
+    <a href="#leading">수요 선행지표</a>
+    <a href="#supply">공급</a>
+    <a href="#market">선임대율·렌트</a>
+    <a href="#conventional">일반 임대 시장</a>
+    <a href="#signals">직접 볼 수 있는 신호</a>
+    <a href="#limits">한계</a>
+    <a href="#sources">출처</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="summary">
+  <h2>요약</h2>
+  <p class="lede">가장 최근 숫자입니다. 아래 각 절에 그래프와 출처가 있습니다.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <h3>지금까지의 숫자가 말하는 것</h3>
+    <ul class="plain">
+      <li><b>수요가 줄었습니다.</b> Tempe 캠퍼스 학생은 가을 2026에 51,263명으로 1년 전보다 4,088명(7.4%) 적습니다. 줄어든 학생은 대부분 유학생과 타주 학생입니다.</li>
+      <li><b>공급은 늘었습니다.</b> 같은 가을에 캠퍼스 주변 민간 학생 아파트 침대가 약 2,100개 늘었습니다. ASU 기숙사 침대는 철거로 약 800개 줄었습니다.</li>
+      <li><b>그 결과 방이 남았습니다.</b> 2026년 8월 ASU 주변 학생 아파트의 선임대율은 87.3%로 1년 전보다 5.9%p 낮았습니다. 같은 달 전국 평균은 93.0%였습니다. ASU는 2026-27 임대 시즌에 렌트가 가장 많이 내린 대학 시장 4곳에 들었습니다.</li>
+      <li><b>새 침대는 계속 들어옵니다.</b> 가을 2027에 약 1,100개, 가을 2028에 약 2,800개(민간 1,957개, ASU 기숙사 800개)가 예정되어 있습니다. 가을 2027 학생 수는 아직 알 수 없습니다.</li>
+      <li><b>일반 아파트는 사정이 다릅니다.</b> Tempe 일반 아파트의 공실률은 2025년 7월 8.9%에서 2026년 11월 7.0%로 내려왔고, Phoenix 권역의 신규 공사 물량도 줄고 있습니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>용어</h3>
+    <dl class="gloss">
+      <dt>침대(bed)</dt><dd>학생 아파트는 한 세대를 통째로 빌리지 않고 방 하나씩 따로 계약합니다. 그래서 공급을 침대 수로 셉니다.</dd>
+      <dt>선임대율(pre-leasing)</dt><dd>다음 학년도 침대 중 학기 시작 전에 이미 계약된 비율입니다. 낮을수록 방이 남는다는 뜻입니다.</dd>
+      <dt>비거주(Non-Resident)</dt><dd>등록금 기준으로 애리조나 주민이 아닌 학생입니다. 타주 학생과 유학생이 모두 들어갑니다.</dd>
+      <dt>캠퍼스 학생</dt><dd>온라인 과정(ASU Online)이 아니라 실제로 캠퍼스에 다니는 학생입니다.</dd>
+      <dt>Yardi Matrix</dt><dd>상업용 부동산 자료를 파는 조사 회사입니다. 미국 주요 200개 대학 주변의 학생 아파트를 매달 집계합니다. 집주인과 투자자가 주로 보는 자료입니다.</dd>
+      <dt>할인 혜택(concession)</dt><dd>무료 월세, 기프트카드, 월 렌트 할인처럼 계약을 끌어내려고 얹어 주는 혜택입니다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="demand">
+  <h2>수요: 학생 수</h2>
+  <p class="lede">애리조나 주립대 이사회(ABOR)가 매년 내는 등록 보고서의 숫자입니다. 가을 학기 21일차에 등록된 인원을 셉니다.</p>
+  <div data-fig="tempe-enrollment"></div>
+  <div data-fig="online-campus"></div>
+  <div data-fig="residency"></div>
+  <div data-fig="intl"></div>
+  <div data-fig="first-time"></div>
+</section>
+
+<section id="leading">
+  <h2>수요 선행지표: 다음 학기를 미리 보여주는 숫자</h2>
+  <p class="lede">등록 통계는 1년에 한 번, 학기가 시작된 뒤에 나옵니다. 아래는 그 전에 방향을 짐작하게 해 주는 자료입니다.</p>
+  <div data-fig="iie-snapshot"></div>
+  <div data-fig="f1-visas"></div>
+  <div data-fig="visa-wait"></div>
+  <div data-fig="wiche"></div>
+  <div class="card">
+    <h3>가을 2027 숫자는 아직 없습니다</h3>
+    <ul class="plain">
+      <li>ASU의 가을 2027 지원자, 합격자, 등록 예정자 수는 아직 발표되지 않았습니다. 미국 대학의 신입생 등록 확정 마감은 보통 5월 1일입니다.</li>
+      <li>가을 2027 등록 인원은 2027년 말 ABOR 보고서에 실립니다. 그 전에는 ASU가 8월에 내는 개강 보도자료가 가장 빠릅니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="supply">
+  <h2>공급: 새 침대</h2>
+  <p class="lede">캠퍼스 주변에 새로 문을 열었거나 짓고 있는 학생 주거 단지를 개발사 발표와 보도에서 모았습니다.</p>
+  <div data-fig="supply-demand"></div>
+  <div data-fig="projects"></div>
+  <div class="card">
+    <h3>공급 규모를 가늠하는 다른 숫자</h3>
+    <ul class="plain">
+      <li>Yardi Matrix는 2026년 8월 보고서에서 ASU 주변에 공사 중인 침대를 5,150개로 집계했습니다. 위 표에서 공사 중으로 확인된 민간 물량은 3,066개(Astria, The Samuel, Hub)이고, The Leo 2,300개를 더하면 5,366개입니다. 집계 기준이 달라 정확히 맞지는 않습니다.</li>
+      <li>2021년부터 2025년 중반까지 캠퍼스 주변에 17개 단지, 6,779개 침대가 공급됐습니다.</li>
+      <li>2025년 8월 기준으로 Yardi가 집계한 ASU 주변 학생 아파트는 11,730개 침대였습니다.</li>
+      <li>가을 2025에 Tempe 캠퍼스 기숙사에 들어간 학생은 약 13,000명입니다.</li>
+    </ul>
+    <p class="src" data-src="yardi_2026_08 mfe_2025_08 bdc_2025_09 asu_movein_2025"></p>
+  </div>
+</section>
+
+<section id="market">
+  <h2>결과: 선임대율과 렌트</h2>
+  <p class="lede">수요와 공급이 만난 결과는 선임대율과 렌트에 나타납니다. 이 수치는 Yardi Matrix가 집계하고, 원자료는 유료입니다. 여기에는 Yardi가 공개한 요약과 이를 인용한 기사에 나온 숫자만 실었습니다.</p>
+  <div data-fig="preleasing"></div>
+  <div data-fig="asu-rent"></div>
+  <div class="card">
+    <h3>전국 상황 (Yardi가 집계하는 200개 대학 시장)</h3>
+    <ul class="plain">
+      <li>가을 2026 최종 입주율은 93.5%로 1년 전보다 1.0%p 낮습니다.</li>
+      <li>2026-27 임대 시즌에 같은 단지끼리 비교한 렌트 상승률은 0.5%였습니다. 직전 시즌은 2.1%였습니다.</li>
+      <li>2026년에 새로 공급된 캠퍼스 밖 학생용 침실은 31,000개가 넘습니다. 2025년보다 20% 많습니다.</li>
+      <li>2년 연속 입주율이 떨어진 6개 대학 시장의 평균 입주율은 가을 2024에 98.1%, 가을 2025에 95%, 가을 2026에 88.7%였습니다. 이 6곳에는 2024년 이후 약 22,000개 침대가 공급됐고, 6곳 모두 공사 중인 침대가 더 있습니다. 6곳의 이름은 공개 요약에 나오지 않습니다.</li>
+      <li>2027-28학년도 광고 렌트는 2026년 11월 기준 침대당 평균 $932로 1년 전보다 1% 높습니다. 2027-28학년도 선임대율은 아직 발표되지 않았습니다.</li>
+    </ul>
+    <p class="src" data-src="yardi_2026_12 bdc_2026_11"></p>
+  </div>
+</section>
+
+<section id="conventional">
+  <h2>일반 임대 시장: Tempe 전체</h2>
+  <p class="lede">학생 전용이 아닌 일반 아파트도 학생의 선택지입니다. 일반 아파트의 렌트와 공실은 학생 아파트가 받을 수 있는 가격에 영향을 줍니다.</p>
+  <div data-fig="zori"></div>
+  <div data-fig="vacancy"></div>
+  <div data-fig="al-table"></div>
+  <div class="card">
+    <h3>Phoenix 권역 전체 (2026년 3분기)</h3>
+    <ul class="plain">
+      <li>아파트 공실률은 10.8%로 3년 만에 가장 낮습니다.</li>
+      <li>세대당 평균 호가 렌트는 $1,590로 1년 전보다 0.9% 낮습니다. Tempe가 속한 East Valley 권역은 0.5% 낮습니다.</li>
+      <li>3분기에 완공된 아파트는 2,008세대로 6년 만에 가장 적습니다.</li>
+      <li>공사 중인 아파트는 16,013세대로 2019년 말 이후 가장 적습니다.</li>
+    </ul>
+    <p class="take">일반 아파트는 새 공급이 줄면서 공실도 줄고 있습니다. 새 침대가 계속 들어오는 학생 아파트와는 방향이 다릅니다.</p>
+    <p class="src" data-src="cw_2026q3"></p>
+  </div>
+</section>
+
+<section id="signals">
+  <h2>세입자가 직접 볼 수 있는 신호</h2>
+  <p class="lede">위 통계는 늦게 나옵니다. 아래는 계약이나 갱신을 앞두고 지금 바로 확인할 수 있는 것들입니다.</p>
+  <div class="card">
+    <h3>방이 남는 시장에서 나타나는 신호</h3>
+    <ul class="plain">
+      <li>리스 양도(sublease, lease takeover) 글이 늘고, "돈을 얹어 줄 테니 계약을 받아 달라"는 글이 보입니다.</li>
+      <li>"몇 주 무료", 기프트카드, 월 할인 같은 혜택이 커지거나 마감이 계속 연장됩니다.</li>
+      <li>갱신 오퍼가 여러 번 다시 오고, "곧 가격이 오른다"는 독촉 메일이 잦아집니다.</li>
+      <li>기본 렌트는 그대로 두고 보험, 보증, 관리 수수료 같은 부가 요금이 늘어납니다.</li>
+      <li>같은 매물이 매물 사이트에 오래 남아 있습니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>계약 전에 확인할 것</h3>
+    <ul class="plain">
+      <li>광고 렌트가 아니라 <b>매달 실제로 내는 총액</b>을 서면으로 받으세요. 유틸리티, 주차, 필수 수수료를 모두 더한 금액입니다.</li>
+      <li>요금은 계약서 본문보다 <b>부속서(addendum)</b>에 들어 있는 경우가 많습니다.</li>
+      <li>할인이 매달 적용되는지 한 번만 적용되는지, 언제부터 적용되는지 확인하세요.</li>
+      <li>보험, 보증, 신용보고 프로그램은 가입이 기본값인 경우가 많습니다. 해지(opt-out) 방법을 미리 물어보세요.</li>
+      <li>자동 갱신 여부, 퇴거 통지 기한, 기한을 넘겼을 때의 위약금을 확인하세요.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>이 자료의 한계</h2>
+  <div class="card">
+    <h3>숫자를 읽을 때 주의할 점</h3>
+    <ul class="plain">
+      <li>"타주 학생"만 따로 센 전체 숫자는 없습니다. ABOR의 비거주 숫자에는 유학생이 함께 들어 있습니다. 신입 학부생에 한해서만 출신 지역이 나뉘어 있습니다.</li>
+      <li>유학생 수는 기관마다 세는 기준이 다릅니다. ABOR는 가을 등록 인원 중 비거주 외국인(9,637명)을 세고, Open Doors는 졸업 후 OPT 중인 사람까지 넣어 20,926명(2025/26학년도)으로 셉니다.</li>
+      <li>선임대율과 학생 아파트 렌트는 Yardi Matrix 한 곳의 집계입니다. ASU의 월별 수치는 유료여서, 기사에 인용된 달만 실었습니다.</li>
+      <li>Zillow와 Apartment List의 렌트는 새로 나온 매물의 호가로 만든 추정치입니다. 이미 살고 있는 세입자가 내는 렌트나 갱신 렌트가 아닙니다.</li>
+      <li>단지 표의 침대 수와 입주 시기는 개발사 발표 기준이라 실제와 다를 수 있습니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>아직 모으지 못한 것</h3>
+    <ul class="plain">
+      <li>2023~2025년에 문을 연 민간 학생 아파트의 단지별 침대 수.</li>
+      <li>개별 단지의 실제 계약 렌트, 공실, 할인 내역. 공개 자료가 없습니다.</li>
+      <li>리스 양도 글의 수. 방이 남는지를 가장 빨리 보여주는 신호지만 집계된 자료가 없습니다.</li>
+      <li>학생 아파트 매매와 대출 사례. 일부 보도는 있으나 원문을 확인하지 못했습니다.</li>
+      <li>미국 비자·이민 정책 변화의 날짜별 정리. 항목마다 출처를 확인하지 못해 싣지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap">
+  <footer id="sources">
+    <b>출처</b>
+    <ol id="srclist"></ol>
+    <p>이 페이지는 공개 자료를 정리한 것이며 법률·재무 자문이 아닙니다. 숫자가 출처 원문과 다르면 원문이 맞습니다.</p>
+    <p>데이터와 소스코드: <a href="https://github.com/sg20180546/tempe-housing-data">github.com/sg20180546/tempe-housing-data</a></p>
+    <p>문의: <a href="mailto:sbyeon12@asu.edu">sbyeon12@asu.edu</a></p>
+  </footer>
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

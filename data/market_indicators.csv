@@ -1,0 +1,27 @@
+segment,area,period,metric,value,unit,change,change_unit,note_ko,source
+student,ASU,2025-06,rent_yoy,-10.2,pct,,,2025년 6월 침대당 렌트의 전년 대비 변화,mfe_2025_08
+student,ASU,2021-2025,beds_delivered_since_2021,6779,beds,,,"2021년 이후 캠퍼스 주변에 17개 단지, 6,779개 침대 공급 (2025년 중반 기준)",mfe_2025_08
+student,ASU,2025-08,preleasing,94.8,pct,8.8,pt,당시 보도치. 2026년 9월 보고서의 전년 대비 변화폭으로 역산하면 93.2%,bdc_2025_09
+student,ASU,2025-08,rent_per_bed,1101,usd,-6.5,pct,침대당 평균 렌트,bdc_2025_09
+student,ASU,2025-08,beds_existing,11730,beds,,,Yardi가 집계한 완공 침대,bdc_2025_09
+student,ASU,2025-08,beds_under_construction,2145,beds,,,,bdc_2025_09
+student,ASU,2026-07,preleasing,81.9,pct,-8.1,pt,,yardi_2026_08
+student,US,2026-07,preleasing,89.1,pct,,,Yardi 200 대학 평균,yardi_2026_08
+student,ASU,2026-08,beds_under_construction,5150,beds,,,,yardi_2026_08
+student,ASU,2026-08,preleasing,87.3,pct,-5.9,pt,,credaily_2026_09
+student,US,2026-08,preleasing,93.0,pct,0.8,pt,Yardi 200 대학 평균,credaily_2026_09
+student,ASU,2026-27 leasing season,rent_yoy_range_low,-6.0,pct,,,"렌트가 가장 많이 내린 4개 대학(NC State, UCF, Arkansas, ASU)의 하락 폭 범위 3.3~6.0%. 대학별 수치는 원문 미확인",bdc_2026_11
+student,ASU,2026-27 leasing season,rent_yoy_range_high,-3.3,pct,,,위와 같음,bdc_2026_11
+student,US,2026,beds_delivered,31000,beds,20,pct,2026년에 공급된 캠퍼스 밖 학생용 침실 (3만 1천 개 이상),bdc_2026_11
+student,US,2026-27 leasing season,same_store_rent_growth,0.5,pct,,,직전 시즌 2.1%,yardi_2026_12
+student,US,2026-09,occupancy,93.5,pct,-1.0,pt,가을 2026 최종 입주율 (수정치),yardi_2026_12
+student,US,2026-11,advertised_rent_2027_28,932,usd,1,pct,2027-28학년도 광고 렌트 (침대당),yardi_2026_12
+student,US six markets,2024-fall,occupancy,98.1,pct,,,2년 연속 입주율이 떨어진 6개 대학 시장 평균 (대학 이름은 공개 요약에 없음),yardi_2026_12
+student,US six markets,2025-fall,occupancy,95.0,pct,,,위와 같음,yardi_2026_12
+student,US six markets,2026-fall,occupancy,88.7,pct,,,"위와 같음. 이 6개 시장에 2024년 이후 약 22,000개 침대가 공급됨",yardi_2026_12
+conventional,Phoenix metro,2026-Q3,vacancy,10.8,pct,,,3년 만에 가장 낮음,cw_2026q3
+conventional,Phoenix metro,2026-Q3,asking_rent,1590,usd,-0.9,pct,세대당 평균 호가 렌트,cw_2026q3
+conventional,Phoenix metro,2026-Q3,units_delivered,2008,units,,,분기 완공 물량. 6년 만에 가장 적음,cw_2026q3
+conventional,Phoenix metro,2026-Q3,units_under_construction,16013,units,,,2019년 말 이후 가장 적음,cw_2026q3
+conventional,East Valley,2026-Q3,asking_rent_yoy,-0.5,pct,,,Tempe가 속한 East Valley 권역,cw_2026q3
+conventional,East Valley,2026-Q3,units_under_construction,3838,units,,,메트로 전체의 24%,cw_2026q3

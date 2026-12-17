@@ -1,0 +1,21 @@
+area,period,metric,value,unit,change_pct,note_ko,source
+US,2025/26,intl_total,1146163,students,-3,미국 전체 유학생 (OPT 포함),iie_2026
+US,2025/26,intl_new,228123,students,-18,신규 유학생,iie_2026
+US,2025/26,intl_graduate,423078,students,-13,대학원 유학생,iie_2026
+US,2025/26,intl_undergraduate,356165,students,-0.3,학부 유학생,iie_2026
+US,2025/26,opt,335785,students,14,졸업 후 OPT,iie_2026
+US,2026 fall snapshot,intl_total,,students,-9,800개 이상 대학이 응답한 가을 2026 속보 조사,iie_2026
+US,2026 fall snapshot,intl_new,,students,-15,,iie_2026
+US,2026 fall snapshot,intl_graduate,,students,-15,,iie_2026
+US,2026 fall snapshot,intl_undergraduate,,students,-3,,iie_2026
+US,2026 fall snapshot,opt,,students,-6,,iie_2026
+Arizona,2025/26,intl_total,31653,students,,전국 11위. 출신국은 인도 50% · 중국 13%,opendoors_az_2026
+ASU,2025/26,intl_total,20926,students,,Open Doors 기준 (캠퍼스 과정 + OPT),opendoors_az_2026
+Arizona,2024,sevis_active,31618,students,10.4,"SEVIS 기준 F·M 학생 (전년보다 +2,972명)",sevis_2024
+ASU,2024,sevis_active,20114,students,,SEVIS 기준,sevis_2024
+US,2023,f1_issued,442000,visas,,연간 F-1 발급 (약),applyboard_2026_09
+US,2025,f1_issued,260000,visas,-33,연간 F-1 발급 (약). 2024년보다 33% 감소,applyboard_2026_09
+US,2024-05..09,f1_issued,277000,visas,,5~9월 F-1 발급 (약),applyboard_2026_09
+US,2025-05..09,f1_issued,179000,visas,-36,5~9월 F-1 발급 (약),applyboard_2026_09
+India,2023,f1_issued,126000,visas,,인도 국적자 연간 F-1 발급 (약),applyboard_2026_09
+India,2025,f1_issued,30000,visas,,인도 국적자 연간 F-1 발급 (약). 2023년보다 75% 넘게 감소,applyboard_2026_09

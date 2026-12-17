@@ -1,0 +1,10 @@
+post,country,wait_months,as_of,note_ko,source
+Mumbai,India,3.5,2026-11-24,,visa_wait_2026_11
+New Delhi,India,0.5,2026-11-24,0.5개월 이하,visa_wait_2026_11
+Hyderabad,India,1,2026-11-24,,visa_wait_2026_11
+Chennai,India,1,2026-11-24,,visa_wait_2026_11
+Kolkata,India,3,2026-11-24,,visa_wait_2026_11
+Beijing,China,5.5,2026-11-24,,visa_wait_2026_11
+Shanghai,China,1.5,2026-11-24,,visa_wait_2026_11
+Guangzhou,China,1.5,2026-11-24,,visa_wait_2026_11
+Seoul,South Korea,1.5,2026-11-24,,visa_wait_2026_11
