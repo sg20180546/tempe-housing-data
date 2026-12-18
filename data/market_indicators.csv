@@ -1,7 +1,11 @@
 segment,area,period,metric,value,unit,change,change_unit,note_ko,source
+student,ASU,2024-01,beds_existing,11693,beds,,,Yardi가 집계한 캠퍼스 밖 학생 주거 완공 침대,yardi_2024_02
+student,ASU,2024-01,beds_under_construction,0,beds,,,,yardi_2024_02
+student,ASU,2024-01,rent_per_bed,1244,usd,8.6,pct,"침대당 렌트, 1년 전 대비 +8.6%",yardi_2024_02
 student,ASU,2025-06,rent_yoy,-10.2,pct,,,2025년 6월 침대당 렌트의 전년 대비 변화,mfe_2025_08
 student,ASU,2021-2025,beds_delivered_since_2021,6779,beds,,,"2021년 이후 캠퍼스 주변에 17개 단지, 6,779개 침대 공급 (2025년 중반 기준)",mfe_2025_08
 student,ASU,2025-08,preleasing,94.8,pct,8.8,pt,당시 보도치. 2026년 9월 보고서의 전년 대비 변화폭으로 역산하면 93.2%,bdc_2025_09
+student,US,2025-08,preleasing,93.7,pct,2.0,pt,당시 보도치 (2024년 8월보다 200bp 높음). 2026년 9월 보고서의 변화폭으로 역산하면 92.2%,bdc_2025_09
 student,ASU,2025-08,rent_per_bed,1101,usd,-6.5,pct,침대당 평균 렌트,bdc_2025_09
 student,ASU,2025-08,beds_existing,11730,beds,,,Yardi가 집계한 완공 침대,bdc_2025_09
 student,ASU,2025-08,beds_under_construction,2145,beds,,,,bdc_2025_09
@@ -25,3 +29,4 @@ conventional,Phoenix metro,2026-Q3,units_delivered,2008,units,,,분기 완공 �
 conventional,Phoenix metro,2026-Q3,units_under_construction,16013,units,,,2019년 말 이후 가장 적음,cw_2026q3
 conventional,East Valley,2026-Q3,asking_rent_yoy,-0.5,pct,,,Tempe가 속한 East Valley 권역,cw_2026q3
 conventional,East Valley,2026-Q3,units_under_construction,3838,units,,,메트로 전체의 24%,cw_2026q3
+student,ASU Tempe campus,2025-fall,on_campus_residents,13000,students,,,"가을 2025에 Tempe 캠퍼스 기숙사에 입주한 학생 (원문: nearly 13,000)",asu_movein_2025

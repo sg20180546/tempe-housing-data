@@ -67,10 +67,12 @@
   }
 
   /* ---------- line chart ----------
-     cfg: {x, xLong, xTicks, series:[{name,color,values}], yMin, yMax, yStep, yFmt, endFmt, tipFmt, endWidth, left, height, aria} */
+     cfg: {x, xLong, xTicks, series:[{name,color,values,projFrom}], yMin, yMax, yStep, yFmt, endFmt, tipFmt, endWidth, left, height, aria}
+     projFrom: 실제 값의 마지막 위치. 그 뒤는 예정치로 보고 점선과 빈 점으로 그린다. height 는 숫자나 함수. */
+  const heightOf = (c, W) => typeof c.height === "function" ? c.height(W) : (c.height || 290);
   function lineChart(host, c) {
     host.replaceChildren();
-    const W = Math.max(280, host.clientWidth), H = c.height || 290;
+    const W = Math.max(280, host.clientWidth), H = heightOf(c, W);
     const yf = c.yFmt || num, ef = c.endFmt || num;
     const M = {l: c.left || 46, r: (c.endWidth || 54) + 12, t: 14, b: 30};
     const iw = W - M.l - M.r, ih = H - M.t - M.b, n = c.x.length;
@@ -83,10 +85,22 @@
     }
     xLabels(svg, c.x, X, H - 9, iw, c.xEach, c.xTicks);
     const cross = svgEl("line", {y1: M.t, y2: M.t + ih, stroke: cssv("--axis"), "stroke-width": 1, visibility: "hidden"}, svg);
+    const lastActual = s => s.projFrom == null ? n - 1 : s.projFrom;
     c.series.forEach(s => {
-      let d = "", pen = false;
-      s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1) + " "; pen = true; });
-      svgEl("path", {d, fill: "none", stroke: cssv(s.color), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+      const seg = (from, to, dashed) => {
+        let d = "", pen = false;
+        for (let i = from; i <= to; i++) {
+          const v = s.values[i];
+          if (v == null) { pen = false; continue; }
+          d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1) + " "; pen = true;
+        }
+        if (!d) return;
+        const a = {d, fill: "none", stroke: cssv(s.color), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": dashed ? "butt" : "round"};
+        if (dashed) a["stroke-dasharray"] = "6 5";
+        svgEl("path", a, svg);
+      };
+      seg(0, lastActual(s), false);
+      if (lastActual(s) < n - 1) seg(lastActual(s), n - 1, true);
     });
     const ends = [];
     c.series.forEach(s => {
@@ -95,7 +109,8 @@
       s.values.forEach((v, i) => {
         if (v == null) return;
         if (n > 14 && i !== last) return;   // 점이 많으면 마지막 점에만 표시
-        svgEl("circle", {cx: X(i), cy: Y(v), r: 4, fill: cssv(s.color), stroke: cssv("--surface-1"), "stroke-width": 2}, svg);
+        if (i > lastActual(s)) svgEl("circle", {cx: X(i), cy: Y(v), r: 4, fill: cssv("--surface-1"), stroke: cssv(s.color), "stroke-width": 2}, svg);
+        else svgEl("circle", {cx: X(i), cy: Y(v), r: 4, fill: cssv(s.color), stroke: cssv("--surface-1"), "stroke-width": 2}, svg);
       });
       if (last >= 0) ends.push({x: X(last), y: Y(s.values[last]), ly: Y(s.values[last]), t: ef(s.values[last])});
     });
@@ -116,7 +131,7 @@
   }
 
   /* ---------- column chart ----------
-     cfg: {x, xLong, stacked, series:[{name,color,values,nullLabel}], yMin, yMax, yStep, yFmt, valFmt, totalFmt, nullLabel, left, height, aria} */
+     cfg: {x, xLong, stacked, series:[{name,color,values,nullLabel}], yMin, yMax, yStep, yFmt, valFmt, totalFmt, totalLabel, nullLabel, left, height, aria} */
   function barPath(x, w, yBase, yEnd, round) {
     const up = yEnd < yBase, top = Math.min(yBase, yEnd), bot = Math.max(yBase, yEnd), r = round ? Math.min(4, bot - top, w / 2) : 0;
     if (bot - top <= 0) return "";
@@ -126,7 +141,7 @@
   }
   function columnChart(host, c) {
     host.replaceChildren();
-    const W = Math.max(280, host.clientWidth), H = c.height || 290;
+    const W = Math.max(280, host.clientWidth), H = heightOf(c, W);
     const yf = c.yFmt || num, vf = c.valFmt || num;
     const M = {l: c.left || 46, r: 6, t: 22, b: 30};
     const iw = W - M.l - M.r, ih = H - M.t - M.b, n = c.x.length, band = iw / n;
@@ -172,10 +187,10 @@
     attachXHover(svg, n, CX, {x: M.l, y: M.t, w: iw, h: ih}, (i, cx, cy) => {
       hi.setAttribute("x", M.l + band * i); hi.setAttribute("visibility", "visible");
       const rows = c.series.map(s => ({name: s.name, color: cssv(s.color), value: s.values[i] == null ? nullOf(s) : vf(s.values[i])}));
-      if (c.stacked) rows.push({name: "합계", value: (c.totalFmt || vf)(c.series.reduce((a, s) => a + (s.values[i] || 0), 0))});
+      if (c.stacked) rows.push({name: c.totalLabel || "Total", value: (c.totalFmt || vf)(c.series.reduce((a, s) => a + (s.values[i] || 0), 0))});
       showTip((c.xLong || c.x)[i], rows, cx, cy);
     }, () => { hi.setAttribute("visibility", "hidden"); hideTip(); });
   }
 
-  window.Charts = {lineChart, columnChart, h, num, kfmt, signed, pct1, cssv};
+  window.Charts = {lineChart, columnChart, h, num, kfmt, signed, pct1, cssv, showTip, hideTip};
 })();

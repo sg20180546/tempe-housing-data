@@ -7,7 +7,7 @@
 | 열 | 뜻 |
 |---|---|
 | `id` | 다른 CSV에서 가리키는 이름 |
-| `label_ko` | 페이지에 보이는 짧은 이름 |
+| `label_ko`, `label_en`, `label_zh` | 페이지에 보이는 짧은 이름 (한국어, 영어, 중국어) |
 | `title`, `publisher`, `published` | 원문 제목, 발행처, 발행일 |
 | `url` | 원문 주소 |
 | `checked` | 원문을 직접 열어 숫자를 확인한 날짜 |
@@ -43,22 +43,40 @@ ABOR 보고서의 ASU.FE.18입니다. `arizona`, `other_us`(미국 다른 주), 
 | `units` | 세대 수 (알려진 경우) |
 | `opening_fall` | 입주가 시작되는 가을 학기 연도. 빈 칸은 미정 |
 | `status` | `open`, `demolished`, `unconfirmed`(개장을 확인하지 못함), `under construction`, `construction reported`, `approved` |
-| `location`, `note_ko` | 위치, 비고 |
+| `location` | 위치 |
+| `note_ko`, `note_en`, `note_zh` | 비고 (한국어, 영어, 중국어) |
 
-페이지의 "새 침대" 그래프는 이 파일을 `owner`와 `opening_fall`로 더해서 그립니다.
+페이지의 "새 침대" 그래프는 이 파일을 `owner`와 `opening_fall`로 더해서 그립니다. 가을 2025의 민간 침대만 예외로, Yardi Matrix가 집계한 완공 침대 수의 두 시점(2024년 1월, 2025년 8월) 차이를 씁니다.
+
+## transactions.csv — 매매와 대출
+
+보도와 보도자료에서 확인한 거래입니다.
+
+| 열 | 뜻 |
+|---|---|
+| `date` | 거래 시점(연-월). 원문에 거래일이 없으면 보도된 달 |
+| `property` | 단지 이름 |
+| `type` | `sale`(매매), `land`(부지 매입), `construction loan`(건설 대출), `refinance`(재융자), `recapitalization`(지분 재편) |
+| `amount_usd` | 금액(달러). 빈 칸은 비공개 |
+| `beds`, `units` | 침대 수, 세대 수 (원문에 나온 경우) |
+| `note_ko`, `note_en`, `note_zh` | 내용 (한국어, 영어, 중국어) |
+
+## tempe_apartment_pipeline.csv — Tempe 권역의 새 아파트
+
+MMG의 Phoenix 아파트 공급 보고서(2026년 3분기, 2026년 8월 기준)에 나온 Tempe 권역 단지입니다. `units`(세대 수), `status`(`lease-up` 입주자 모집 중, `under construction` 공사 중, `planned` 계획), `completion`(완공 시기, 연-월). `student_project`는 그 단지가 학생 전용이면 `student_housing_projects.csv`의 이름을 적습니다.
 
 ## market_indicators.csv — 시장 지표 (한 줄에 숫자 하나)
 
 | 열 | 뜻 |
 |---|---|
-| `segment` | `student`(학생 아파트) 또는 `conventional`(일반 아파트) |
+| `segment` | `student`(방 단위로 계약하는 학생 전용 아파트) 또는 `conventional`(집 한 채를 통째로 계약하는 그 밖의 아파트) |
 | `area` | `ASU`, `US`(Yardi가 집계하는 200개 대학 시장), `US six markets`, `Phoenix metro`, `East Valley` |
 | `period` | 기준 시점 |
-| `metric` | 지표 이름. 예: `preleasing`(선임대율), `rent_per_bed`(침대당 렌트), `occupancy`(입주율) |
+| `metric` | 지표 이름. 예: `preleasing`(다음 학년도 침대 중 계약이 끝난 비율), `rent_per_bed`(침대당 렌트), `occupancy`(입주율), `beds_existing`(완공 침대) |
 | `value`, `unit` | 값과 단위 (`pct`, `usd`, `beds`, `units`) |
 | `change`, `change_unit` | 1년 전 대비 변화. `pt`는 퍼센트포인트 |
 
-학생 아파트 지표는 모두 Yardi Matrix 집계이고, Yardi의 공개 요약이나 이를 인용한 기사에서 옮겼습니다.
+학생 아파트 지표는 모두 Yardi Matrix 집계이고, Yardi의 보고서와 공개 요약, 이를 인용한 기사에서 옮겼습니다. 페이지의 "학생 아파트 공실률"은 100에서 8월 `preleasing`을 뺀 값입니다. 1년 전 값은 `value`에서 `change`를 빼서 구합니다.
 
 ## intl_students.csv — 유학생과 학생 비자
 
@@ -66,7 +84,7 @@ IIE Open Doors(미국 전체, 애리조나, ASU), ICE SEVIS, 국무부 F-1 발�
 
 ## visa_wait_times.csv — 학생 비자 인터뷰 대기
 
-`post`(공관), `country`, `wait_months`(대기 개월 수), `as_of`(기준일). New Delhi의 0.5는 "0.5개월 이하"입니다.
+`post`(공관), `country`, `wait_months`(대기 개월 수), `at_most`(1이면 "그 개월 수 이하"), `as_of`(기준일).
 
 ## wiche_hs_graduates.csv — 고등학교 졸업생 전망
 

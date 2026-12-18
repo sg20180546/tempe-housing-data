@@ -1,12 +1,14 @@
-name,owner,beds,units,opening_fall,status,location,note_ko,source
-ASU Mill Avenue residence hall,asu,800,,2025,open,930 S Myrtle Ave,"침대 800개 이상, 1학년용. 가을 2025 개관",asu_movein_2025|asu_newhall
-"ASU Best, Irish, Hayden halls",asu,-800,,2026,demolished,Tempe campus,"약 800명이 살던 기숙사 3개 동을 2026년에 철거",kjzz_dorms|statepress_dorms
-Rambler Tempe,private,829,,2026,open,1020 E Apache Blvd,2026-07-24부터 입주,rambler
-VERVE Tempe,private,769,,2026,open,1047 S Terrace Rd,2026년 9월 완공 발표,verve
-The Marshall Tempe,private,485,,2026,unconfirmed,Apache Blvd,"개발사 페이지에는 아직 '공사 중, 2026년 봄 인도 예정'으로 표시됨. 개장 보도는 찾지 못함",marshall
-Astria Tempe,private,701,,2027,under construction,211 E 7th St,27층,astria
-The Samuel,private,408,224,2027,under construction,next to ASU Tempe campus,"14층. 2025년 12월 건설 대출 8,120만 달러",samuel
-Hub on Campus Tempe,private,1957,,2028,under construction,101 E 6th St,"30층. 2025년 10월 착공, 2028년 여름 완공 목표",hub
-ASU replacement complex (phase 1),asu,800,,2028,under construction,Tempe campus,"철거한 3개 동 자리에 짓는 새 기숙사. 전체 2,000~2,500개 중 1단계 800개",kjzz_dorms|statepress_dorms
-The Leo,private,2300,786,,construction reported,SE corner of Rural Rd and University Dr,"20층 2개 동, 침실 2,300개. 2025년 12월 지역 신문이 '올라가고 있다'고 보도. 완공 시기는 확인하지 못함",leo
-Vale Student Housing,private,865,277,,approved,921 E Apache Blvd,"8층, 침실 865개. 2024-10-01 시의회 승인. 착공 여부는 확인하지 못함",vale
+name,owner,beds,units,opening_fall,status,location,note_ko,note_en,note_zh,source
+Canvas Tempe,private,826,,2021,open,near ASU Tempe campus,2021년 8월 개장. 2023년 6월 University Partners가 인수,Opened August 2021. Acquired by University Partners in June 2023,2021年8月开业。2023年6月被University Partners收购,bdc_canvas|rebo_canvas
+Atmosphere Tempe,private,530,252,2021,open,near ASU Tempe campus,2021년 완공한 고층 건물. 2026년 7월 재융자,High-rise delivered in 2021. Refinanced in July 2026,2021年交付的高层建筑。2026年7月再融资,rebo_atmosphere
+ASU Mill Avenue residence hall,asu,800,,2025,open,930 S Myrtle Ave,"침대 800개 이상, 1학년용. 가을 2025 개관",More than 800 beds for first-year students. Opened fall 2025,800多个床位，供一年级学生使用。2025年秋季启用,asu_movein_2025|asu_newhall
+"ASU Best, Irish, Hayden halls",asu,-800,,2026,demolished,Tempe campus,약 800명이 살던 기숙사 3개 동을 2026년에 철거,"Three halls that housed about 800 students, demolished in 2026",可住约800人的三栋宿舍，2026年拆除,kjzz_dorms|statepress_dorms
+Rambler Tempe,private,829,,2026,open,1020 E Apache Blvd,2026-07-24부터 입주,"Move-ins began July 24, 2026",2026年7月24日起入住,rambler
+VERVE Tempe,private,769,,2026,open,1047 S Terrace Rd,2026년 9월 완공 발표,Completion announced in September 2026,2026年9月宣布完工,verve
+The Marshall Tempe,private,485,,2026,unconfirmed,Apache Blvd,"개발사 페이지에 '공사 중, 2026년 봄 인도 예정'으로 표시되어 있음 (2026-12-17 확인)","Developer's page lists it as under construction with spring 2026 delivery (checked Dec. 17, 2026)",开发商网页显示“在建，预计2026年春季交付”（2026-12-17查看）,marshall
+Astria Tempe,private,701,,2027,under construction,211 E 7th St,27층,27 stories,27层,astria
+The Samuel,private,408,224,2027,under construction,next to ASU Tempe campus,"14층. 건설 대출 8,120만 달러 (2026년 1월 보도)",14 stories. $81.2 million construction loan (reported January 2026),"14层。获8,120万美元建设贷款（2026年1月报道）",samuel
+Hub on Campus Tempe,private,1957,,2028,under construction,101 E 6th St,"30층. 2025년 10월 착공, 2028년 여름 완공 목표",30 stories. Broke ground in October 2025; completion targeted for summer 2028,30层。2025年10月开工，计划2028年夏季完工,hub
+ASU replacement complex (phase 1),asu,800,,2028,under construction,Tempe campus,"철거한 3개 동 자리에 짓는 새 기숙사. 전체 2,000~2,500개 중 1단계 800개","New complex on the site of the three demolished halls. Phase 1 is 800 of a planned 2,000–2,500 beds","在三栋被拆宿舍原址新建。规划共2,000—2,500个床位，一期800个",kjzz_dorms|statepress_dorms
+The Leo,private,2300,786,,construction reported,SE corner of Rural Rd and University Dr,"20층 2개 동, 침실 2,300개. 2025년 12월 지역 신문이 공사 중이라고 보도","Twin 20-story towers with 2,300 bedrooms. A local paper reported it under construction in December 2025","两栋20层塔楼，共2,300间卧室。2025年12月当地报纸报道已在建设中",leo
+Vale Student Housing,private,865,277,,approved,921 E Apache Blvd,"8층, 침실 865개. 2024-10-01 시의회 승인","Eight stories, 865 bedrooms. Approved by the city council on Oct. 1, 2024",8层，865间卧室。2024年10月1日获市议会批准,vale
