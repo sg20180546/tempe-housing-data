@@ -319,8 +319,8 @@
     sub: t("dem.ft.sub"),
     head: t("dem.ft.head"),
     rows: FT.map(r => [fallL(r.fall), num(r.arizona), num(r.other_us), num(r.foreign), num(r.first_time_total)]),
-    take: t("dem.ft.take", {a: num(ft0.foreign), b: num(ft1.foreign), p: absPct(ft1.foreign, ft0.foreign), c: num(ft0.other_us), d: num(ft1.other_us)}),
-    src: ["abor27", "abor26", "abor25"], srcNote: "(Exhibit ASU.FE.18)"
+    take: t("dem.ft.take", {a: num(ft0.foreign), b: num(ft1.foreign), p: absPct(ft1.foreign, ft0.foreign), c: num(ft0.other_us), d: num(ft1.other_us), q: absPct(ft1.other_us, ft0.other_us), e: num(FT[1].other_us)}),
+    src: ABOR, srcNote: "(Exhibit ASU.FE.18, FE.19)"
   });
 
   /* ---------- 2. 앞으로의 수요를 미리 보여주는 숫자 ---------- */

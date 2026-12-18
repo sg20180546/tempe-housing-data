@@ -107,10 +107,10 @@
   "dem.intl.ug": "International undergraduates",
   "dem.intl.take": "International graduate students fell {p}% in two years, from {a} in {f0} to {b} in {f1}.",
   "dem.intl.aria": "International undergraduate and graduate enrollment by fall term",
-  "dem.ft.title": "Among first-time undergraduates, out-of-state numbers held steady while those from abroad fell",
+  "dem.ft.title": "Among first-time undergraduates, out-of-state numbers dropped in fall 2023 and have held steady since, while those from abroad kept falling",
   "dem.ft.sub": "Where ASU's first-time undergraduates come from",
   "dem.ft.head": ["Fall term", "Arizona", "Other U.S. states", "Abroad", "All first-time undergraduates"],
-  "dem.ft.take": "First-time undergraduates from abroad fell {p}%, from {a} to {b}. Those from other U.S. states were nearly unchanged ({c} to {d}). The figures include online programs, and students whose state of origin is unknown are left out, so the three columns do not add up to the total.",
+  "dem.ft.take": "First-time undergraduates from abroad fell {p}%, from {a} to {b}. Those from other U.S. states fell {q}%, from {c} to {d}; most of that drop came in fall 2023 ({e}) and the number has been roughly flat since. The figures include online programs, and students whose state of origin is unknown are left out, so the three columns do not add up to the total.",
 
   "lead.h2": "Leading indicators: numbers that hint at the next term",
   "lead.lede": "Enrollment statistics come out once a year, after the term has started. The data below gives an earlier read on direction.",

@@ -31,7 +31,7 @@
 
 ## asu_first_time_residency.csv — 신입 학부생 출신 지역
 
-ABOR 보고서의 ASU.FE.18입니다. `arizona`, `other_us`(미국 다른 주), `foreign`(외국), `first_time_total`(신입 학부생 전체). 출신 주가 확인되지 않은 학생은 세 구분에서 빠져 있어서 합계와 맞지 않습니다.
+ABOR 보고서의 ASU.FE.18입니다(AY2023, AY2024 보고서에서는 ASU.FE.19). `arizona`, `other_us`(미국 다른 주), `foreign`(외국), `first_time_total`(신입 학부생 전체). 출신 주가 확인되지 않은 학생은 세 구분에서 빠져 있어서 합계와 맞지 않습니다.
 
 ## student_housing_projects.csv — 학생 주거 단지
 
