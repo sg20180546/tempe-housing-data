@@ -5,9 +5,10 @@
 - 숫자처럼 보이는 값은 숫자로, 빈 칸은 null 로 바꾼다.
 - 모든 CSV의 source 열에 적힌 출처 id가 data/sources.csv 에 있는지 검사한다. 없으면 실패한다.
 - 언어 파일(ko, en, zh)의 키, 목록 길이, {변수} 이름이 서로 같은지 검사한다. 다르면 실패한다.
+- index.html 의 스크립트 주소에 파일 내용 해시(?v=...)를 붙인다. assets/ 의 코드를 고친 뒤에도 이 스크립트를 실행한다.
 표준 라이브러리만 쓴다.
 """
-import csv, datetime, json, os, re, sys
+import csv, datetime, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -62,6 +63,26 @@ def build_i18n():
     print("wrote", out, "-", ", ".join("%s(%d)" % (k, len(v)) for k, v in dicts.items()))
 
 
+def stamp_assets():
+    """index.html 의 <script src="assets/x.js"> 에 ?v=내용 해시 를 붙인다.
+    파일 내용이 바뀌면 주소도 바뀌므로, 브라우저에 남은 옛 파일이 새 파일과 섞이지 않는다."""
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as f:
+        html = f.read()
+
+    def repl(m):
+        with open(os.path.join(ROOT, "assets", m.group(1)), "rb") as f:
+            return '<script src="assets/%s?v=%s"></script>' % (m.group(1), hashlib.sha1(f.read()).hexdigest()[:8])
+
+    new, n = re.subn(r'<script src="assets/([\w.-]+\.js)(?:\?v=\w+)?"></script>', repl, html)
+    if not n:
+        sys.exit("index.html: assets 스크립트 태그를 찾지 못했습니다")
+    if new != html:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+    print("stamped", n, "script tags in index.html")
+
+
 def main():
     build_i18n()
     files = sorted(f for f in os.listdir(DATA) if f.endswith(".csv"))
@@ -83,6 +104,7 @@ def main():
         f.write("/* 자동 생성 파일. 직접 고치지 말고 data/*.csv 를 고친 뒤 python3 scripts/build.py 를 실행하세요. */\n")
         f.write("window.THD = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("wrote", out, "-", ", ".join("%s(%d)" % (k, len(v)) for k, v in tables.items()))
+    stamp_assets()
 
 
 if __name__ == "__main__":

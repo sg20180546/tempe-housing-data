@@ -559,4 +559,5 @@
   renderAll();
   let lastW = innerWidth, rz;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(renderAll, 120); });
+  window.THD_OK = true;   // 끝까지 그렸다는 표시. index.html 맨 아래 스크립트가 확인한다
 })();

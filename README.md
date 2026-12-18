@@ -1,4 +1,4 @@
-# ASU Tempe 학생 주거 시장, 숫자로 보기
+# ASU Tempe Student Housing Market in Numbers
 
 ASU Tempe 캠퍼스 주변 학생 주거 시장의 수요(학생 수), 공급(침대 수), 그 결과(공실률과 렌트)를 공개 자료로 정리한 한 장짜리 웹페이지와 그 데이터입니다. 한국어, 영어, 중국어로 볼 수 있습니다.
 
@@ -39,6 +39,8 @@ A one-page dashboard on student housing demand, supply, vacancy and rent around 
 3. `python3 scripts/build.py`를 실행합니다. 출처 `id`가 빠졌거나, CSV 형식이 틀리거나, 언어 파일끼리 키가 맞지 않으면 여기서 멈춥니다.
 4. `index.html`을 열어 세 언어를 확인합니다. 문장 속 숫자는 대부분 데이터에서 계산해 넣지만, 일부는 문장에 직접 적혀 있으니 숫자를 바꿨다면 문장도 함께 확인합니다.
 5. 커밋하고 `main`에 올리면 GitHub Pages가 사이트를 갱신합니다.
+
+`assets/charts.js`나 `assets/app.js`만 고쳤을 때도 `python3 scripts/build.py`를 실행합니다. 이 스크립트가 `index.html`의 스크립트 주소에 파일 내용 해시(`?v=...`)를 붙여서, 방문자의 브라우저에 남은 옛 파일이 새 파일과 섞이지 않게 합니다.
 
 매달 바뀌는 시장 데이터는 아래처럼 갱신합니다. 모두 파이썬 표준 라이브러리만 씁니다.
 
